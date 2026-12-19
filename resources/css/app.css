@@ -1,0 +1,532 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --------------------------------------------------
+   Computer Srour - Design System
+-------------------------------------------------- */
+
+@layer base {
+    :root {
+        /* Backgrounds */
+        --color-background: #f2f4f7;
+        --color-surface: #e7ebef;
+        --color-surface-alt: #dce2e8;
+
+        /* Dark surfaces */
+        --color-charcoal: #232a32;
+        --color-card: #2d3640;
+        --color-card-hover: #37424e;
+        --color-border: #455260;
+
+        /* Blue accents */
+        --color-accent: #3b648c;
+        --color-accent-hover: #305273;
+        --color-accent-light: #9dbad6;
+
+        /* Text */
+        --color-text: #232a32;
+        --color-muted: #525f6d;
+        --color-light-text: #e8edf2;
+    }
+
+    body {
+        background-color: var(--color-background);
+        color: var(--color-text);
+    }
+
+    a {
+        transition:
+            color 200ms ease,
+            background-color 200ms ease,
+            border-color 200ms ease;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+        font: inherit;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        color: var(--color-muted);
+        opacity: 1;
+    }
+
+    select option {
+        background-color: var(--color-background);
+        color: var(--color-text);
+    }
+
+    input:disabled,
+    select:disabled,
+    textarea:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+}
+
+@layer components {
+    /* --------------------------------------------------
+       Storefront Navigation
+    -------------------------------------------------- */
+
+    .storefront-navigation:not(.admin-navigation) {
+        background-color: var(--color-charcoal);
+        border-bottom: 1px solid var(--color-border);
+        color: var(--color-background);
+    }
+
+    .storefront-navigation:not(.admin-navigation) a {
+        color: var(--color-light-text) !important;
+        text-decoration: none;
+    }
+
+    .storefront-navigation:not(.admin-navigation) a:hover {
+        color: #ffffff !important;
+    }
+
+    .storefront-navigation:not(.admin-navigation) a[aria-current="page"] {
+        color: var(--color-accent-light) !important;
+        border-color: var(--color-accent-light) !important;
+    }
+
+    .storefront-navigation:not(.admin-navigation) button {
+        color: var(--color-light-text);
+        background-color: transparent;
+    }
+
+    .storefront-navigation:not(.admin-navigation) button:hover {
+        color: #ffffff;
+        background-color: var(--color-card-hover);
+    }
+
+    .storefront-navigation:not(.admin-navigation) .dropdown-content {
+        background-color: var(--color-card);
+        border: 1px solid var(--color-border);
+    }
+
+    /* --------------------------------------------------
+       Buttons
+    -------------------------------------------------- */
+
+    .store-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        border: 1px solid transparent;
+        border-radius: 0.5rem;
+        background-color: var(--color-accent);
+        color: var(--color-charcoal);
+        font-size: 0.875rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition:
+            background-color 200ms ease,
+            color 200ms ease,
+            border-color 200ms ease;
+    }
+
+    .store-btn:hover {
+        background-color: var(--color-accent-hover);
+        color: #ffffff;
+    }
+
+    .store-btn-secondary {
+        background-color: var(--color-card);
+        border-color: var(--color-border);
+        color: var(--color-light-text);
+    }
+
+    .store-btn-secondary:hover {
+        background-color: var(--color-card-hover);
+        color: #ffffff;
+    }
+
+    /* --------------------------------------------------
+       Cards
+    -------------------------------------------------- */
+
+    .store-card {
+        background-color: var(--color-card);
+        border: 1px solid var(--color-border);
+        border-radius: 0.75rem;
+        color: var(--color-light-text);
+    }
+
+    .store-card-hover {
+        transition:
+            transform 200ms ease,
+            background-color 200ms ease,
+            border-color 200ms ease,
+            box-shadow 200ms ease;
+    }
+
+    .store-card-hover:hover {
+        background-color: var(--color-card-hover);
+        border-color: var(--color-accent);
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgb(35 42 50 / 14%);
+    }
+
+    /* --------------------------------------------------
+       Form Controls
+    -------------------------------------------------- */
+
+    .store-input {
+        display: block;
+        width: 100%;
+        border: 1px solid var(--color-border);
+        border-radius: 0.5rem;
+        background-color: var(--color-background);
+        color: var(--color-text);
+        padding: 0.7rem 0.9rem;
+        outline: none;
+        transition:
+            border-color 200ms ease,
+            box-shadow 200ms ease,
+            background-color 200ms ease;
+    }
+
+    .store-input:focus {
+        border-color: var(--color-accent-hover);
+        box-shadow: 0 0 0 3px rgb(59 100 140 / 20%);
+        background-color: #ffffff;
+    }
+
+    .store-input:disabled {
+        background-color: var(--color-surface);
+    }
+
+    .store-label {
+        display: block;
+        margin-bottom: 0.4rem;
+        color: var(--color-charcoal);
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+
+    .store-label-light {
+        display: block;
+        margin-bottom: 0.4rem;
+        color: var(--color-light-text);
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+
+    /* --------------------------------------------------
+       Shared Sections and Text
+    -------------------------------------------------- */
+
+    .store-muted {
+        color: var(--color-muted);
+    }
+
+    .store-accent {
+        color: var(--color-accent-hover);
+    }
+
+    .store-section {
+        background-color: var(--color-surface);
+    }
+
+    .store-section-alt {
+        background-color: var(--color-surface-alt);
+    }
+
+    /* --------------------------------------------------
+       Homepage
+    -------------------------------------------------- */
+
+    .store-hero {
+        background-color: var(--color-charcoal);
+        color: #ffffff;
+    }
+
+    .store-hero-panel {
+        position: relative;
+        overflow: hidden;
+        height: 20rem;
+        width: 100%;
+        max-width: 28rem;
+        border: 1px solid var(--color-border);
+        border-radius: 1.5rem;
+        background-color: var(--color-card);
+    }
+
+    .store-eyebrow {
+        color: var(--color-accent-light);
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .store-hero-title {
+        color: #ffffff;
+    }
+
+    .store-hero-description {
+        color: var(--color-light-text);
+    }
+
+    .store-section-title {
+        color: var(--color-charcoal);
+    }
+
+    .store-section-description {
+        color: var(--color-muted);
+    }
+
+    .store-text-link {
+        color: var(--color-accent-hover);
+        font-size: 0.875rem;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .store-text-link:hover {
+        color: var(--color-accent);
+    }
+
+    .store-category-card {
+        display: block;
+        padding: 1.25rem;
+        border: 1px solid var(--color-border);
+        border-radius: 0.75rem;
+        background-color: var(--color-card);
+        color: var(--color-light-text);
+        text-decoration: none;
+    }
+
+    .store-category-card:hover {
+        border-color: var(--color-accent);
+        background-color: var(--color-card-hover);
+    }
+
+    .store-category-icon {
+        display: flex;
+        width: 2.25rem;
+        height: 2.25rem;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.25rem;
+        border-radius: 0.5rem;
+        background-color: rgb(59 100 140 / 18%);
+        color: var(--color-accent-light);
+    }
+
+    .store-product-image {
+        width: 100%;
+        height: 14rem;
+        object-fit: cover;
+        transition: transform 300ms ease;
+    }
+
+    .store-product-placeholder {
+        display: flex;
+        height: 14rem;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--color-card-hover);
+        color: var(--color-light-text);
+    }
+
+    .store-product-divider {
+        border-color: var(--color-border);
+    }
+
+    .store-product-title {
+        color: #ffffff;
+    }
+
+    .store-product-price {
+        color: var(--color-accent-light);
+    }
+
+    .store-product-action {
+        color: var(--color-accent-light);
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+
+    .store-cta {
+        background-color: var(--color-charcoal);
+        color: #ffffff;
+    }
+
+    /* --------------------------------------------------
+       Admin Navigation
+    -------------------------------------------------- */
+
+    .admin-navigation {
+        background-color: var(--color-charcoal);
+        border-bottom: 1px solid var(--color-border);
+        color: var(--color-background);
+    }
+
+    .admin-account-trigger,
+    .admin-menu-toggle {
+        color: var(--color-light-text);
+        background: transparent;
+        transition:
+            color 200ms ease,
+            background-color 200ms ease;
+    }
+
+    .admin-account-trigger:hover,
+    .admin-menu-toggle:hover {
+        color: #ffffff;
+        background-color: var(--color-card-hover);
+    }
+
+    /* --------------------------------------------------
+       Admin Sidebar
+    -------------------------------------------------- */
+
+    .admin-sidebar {
+        background-color: var(--color-charcoal);
+        color: var(--color-light-text);
+        border: 1px solid rgb(255 255 255 / 6%);
+        box-shadow: 8px 0 28px rgb(35 42 50 / 12%);
+    }
+
+    .admin-sidebar-header {
+        border-bottom: 1px solid rgb(255 255 255 / 9%);
+    }
+
+    .admin-sidebar-link {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        width: 100%;
+        min-width: 0;
+        height: 2.75rem;
+        border-radius: 0.65rem;
+        transition:
+            background-color 200ms ease,
+            color 200ms ease;
+    }
+
+    .admin-sidebar-link:hover {
+        color: #ffffff;
+        background-color: var(--color-card-hover);
+    }
+
+    .admin-sidebar-link.is-active {
+        background-color: var(--color-accent);
+        color: var(--color-charcoal);
+    }
+
+    .admin-sidebar-icon {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        background: transparent;
+    }
+
+    .admin-sidebar-link.is-active .admin-sidebar-icon {
+        background-color: rgb(35 42 50 / 12%);
+        border-radius: 0.5rem;
+        box-shadow: inset 0 0 0 1px rgb(35 42 50 / 10%);
+    }
+
+    @media (max-width: 1023px) {
+        .admin-sidebar-link.is-active .admin-sidebar-icon {
+            margin-left: 0.2rem;
+        }
+    }
+
+    .admin-sidebar-divider {
+        border-color: rgb(255 255 255 / 9%);
+    }
+
+    .admin-sidebar-muted {
+        color: var(--color-light-text);
+    }
+
+    /* --------------------------------------------------
+       Admin Cards
+    -------------------------------------------------- */
+
+    .admin-card {
+        background-color: var(--color-card);
+        border: 1px solid var(--color-border);
+        border-radius: 0.9rem;
+        color: var(--color-light-text);
+    }
+
+    .admin-stat-card {
+        background-color: var(--color-charcoal);
+        border: 1px solid var(--color-border);
+        border-radius: 0.9rem;
+        color: #ffffff;
+    }
+
+    .admin-stat-card-secondary {
+        background-color: var(--color-card);
+    }
+
+    .admin-link-card {
+        display: block;
+        background-color: var(--color-card);
+        border: 1px solid var(--color-border);
+        border-radius: 0.9rem;
+        padding: 1.25rem;
+        color: var(--color-light-text);
+        text-decoration: none;
+        transition:
+            transform 180ms ease,
+            border-color 180ms ease,
+            background-color 180ms ease;
+    }
+
+    .admin-link-card:hover {
+        transform: translateY(-2px);
+        background-color: var(--color-card-hover);
+        border-color: var(--color-accent);
+    }
+
+    /* --------------------------------------------------
+       Admin Text and Status
+    -------------------------------------------------- */
+
+    .admin-heading {
+        color: var(--color-charcoal);
+    }
+
+    .admin-muted {
+        color: var(--color-muted);
+    }
+
+    .admin-accent {
+        color: var(--color-accent-hover);
+    }
+
+    .admin-accent-light {
+        color: var(--color-accent-light);
+    }
+
+    .admin-positive {
+        color: var(--color-accent-light);
+    }
+
+    .admin-negative {
+        color: #f28b82;
+    }
+
+    .admin-activity-row {
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .admin-activity-row:last-child {
+        border-bottom: 0;
+    }
+}
