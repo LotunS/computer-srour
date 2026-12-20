@@ -33,48 +33,34 @@ class StockAdjustmentController extends Controller
             'reason' => ['required', 'string', 'max:500'],
         ]);
 
-        $connection = DB::connection();
-        $pdo = null;
+        DB::transaction(function () use ($validated, $product, $request) {
+            $lockedProduct = Product::query()
+                ->lockForUpdate()
+                ->findOrFail($product->id);
 
-        if ($connection->getDriverName() === 'pgsql') {
-            $pdo = $connection->getPdo();
-            $pdo->setAttribute(\PDO::ATTR_EMULATE_PREPARES, true);
-        }
+            $newStock = $lockedProduct->stock + (int) $validated['quantity'];
 
-        try {
-            $connection->transaction(function () use ($validated, $product, $request) {
-                $lockedProduct = Product::query()
-                    ->lockForUpdate()
-                    ->findOrFail($product->id);
-
-                $newStock = $lockedProduct->stock + (int) $validated['quantity'];
-
-                if ($newStock < 0) {
-                    throw ValidationException::withMessages([
-                        'quantity' => 'The adjustment cannot make stock negative.',
-                    ]);
-                }
-
-                $previousStock = $lockedProduct->stock;
-
-                $lockedProduct->update([
-                    'stock' => $newStock,
+            if ($newStock < 0) {
+                throw ValidationException::withMessages([
+                    'quantity' => 'The adjustment cannot make stock negative.',
                 ]);
-
-                StockAdjustment::create([
-                    'product_id' => $lockedProduct->id,
-                    'user_id' => $request->user()->id,
-                    'quantity' => (int) $validated['quantity'],
-                    'previous_stock' => $previousStock,
-                    'new_stock' => $newStock,
-                    'reason' => $validated['reason'],
-                ]);
-            });
-        } finally {
-            if ($pdo !== null) {
-                $pdo->setAttribute(\PDO::ATTR_EMULATE_PREPARES, false);
             }
-        }
+
+            $previousStock = $lockedProduct->stock;
+
+            $lockedProduct->update([
+                'stock' => $newStock,
+            ]);
+
+            StockAdjustment::create([
+                'product_id' => $lockedProduct->id,
+                'user_id' => $request->user()->id,
+                'quantity' => (int) $validated['quantity'],
+                'previous_stock' => $previousStock,
+                'new_stock' => $newStock,
+                'reason' => $validated['reason'],
+            ]);
+        });
 
         return back()->with('success', 'Stock adjusted successfully.');
     }
