@@ -21,3 +21,5 @@ class ProductSeeder extends Seeder
         }
     }
 }
+
+

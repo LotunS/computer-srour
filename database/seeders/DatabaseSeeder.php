@@ -22,7 +22,7 @@ class DatabaseSeeder extends Seeder
             PaymentStatusSeeder::class,
             PaymentMethodSeeder::class,
             CategorySeeder::class,
-            ProductSeeder::class,
+            // ProductSeeder::class,
             PaymentProviderSeeder::class,
         ]);
     }
